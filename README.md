@@ -5,11 +5,11 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 
 ## Auteur
 
-| Nom | Compte GitHub |
-|---|---|
+| Nom            | Compte GitHub |
+| -------------- | ------------- |
 | Konimba SAMAKE | @konimba-tgry |
 
-Projet réalisé individuellement.
+Projet réalisé individuellement · 1re année du cycle ingénieur · INNIA, Université Hassan 1er, Settat.
 
 ## Installer le projet
 
