@@ -109,13 +109,23 @@ class Commande:
     def sous_total(self) -> Decimal:
         return sum((ligne.sous_total() for ligne in self._lignes), Decimal("0"))
 
+    def poids_kg(self) -> Decimal:
+        poids = (ligne.produit.poids_kg * ligne.quantite for ligne in self._lignes)
+        return sum(poids, Decimal("0"))
+
     def frais_livraison(self) -> Decimal:
+        if self.poids_kg() == 0:  # uniquement des produits numériques : rien à expédier
+            return Decimal("0")
         if self.sous_total() > SEUIL_LIVRAISON_GRATUITE:
             return Decimal("0")
         return FRAIS_LIVRAISON
 
     def total(self) -> Decimal:
         return self.sous_total() + self.frais_livraison()
+
+    def delai_livraison_jours(self) -> int:
+        """La commande part quand le produit le plus long à obtenir est prêt."""
+        return max(ligne.produit.delai_livraison_jours() for ligne in self._lignes)
 
     # --- Cycle de vie --------------------------------------------------------------
 
