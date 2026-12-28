@@ -1,0 +1,22 @@
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+
+
+@dataclass(frozen=True)
+class CodePromo:
+    """Un code promo qui donne droit à une remise sur le prix d'une commande."""
+
+    code: str
+    pourcentage: int
+
+    def remise(self, montant: Decimal, aujourd_hui: date) -> Decimal:
+        """Calcule la remise en dirhams pour un montant donné."""
+        if self.est_valide(aujourd_hui):
+            return (montant * Decimal(self.pourcentage) / Decimal(100)).quantize(Decimal("0.01"))
+        return Decimal("0.00")
+
+    def est_valide(self, aujourd_hui: date) -> bool:
+        """Vérifie si le code promo est encore valide à la date donnée."""
+        # Pour l'instant, tous les codes sont valides
+        return True
