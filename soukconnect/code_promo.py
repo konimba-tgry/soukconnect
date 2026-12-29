@@ -36,3 +36,15 @@ class CodePromo:
             raise ValueError(f"Code promo invalide : {self.code}")
         if not (1 <= self.pourcentage <= 50):
             raise ValueError(f"Pourcentage invalide : {self.pourcentage}")
+
+
+class RemiseCodePromo:
+    """Une politique de remise qui applique un code promo."""
+
+    def __init__(self, code_promo: CodePromo, aujourd_hui: date):
+        self.code_promo = code_promo
+        self.aujourd_hui = aujourd_hui
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        """Calcule la remise en dirhams pour un montant donné."""
+        return montant - self.code_promo.remise(montant, self.aujourd_hui)
