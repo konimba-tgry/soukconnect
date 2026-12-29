@@ -46,6 +46,13 @@ IA.md          journal d'utilisation de l'IA
 - [x] TP3 · Héritage et interfaces
 - [x] TP4 · Structures linéaires
 - [x] TP5 · Arbres et complexité
-- [ ] TP6 · Tests et qualité
+- [x] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
+
+## Qualité (TP6)
+
+Analyse SonarQube Cloud à chaque pull request (GitHub Actions) : Quality Gate « Sonar way » au vert,
+couverture des tests ≈ 93 %.
+
+![Tableau de bord SonarQube](docs/images/sonarqube-tp6.png)
