@@ -22,7 +22,10 @@ class CodePromo:
         """Vérifie si le code promo est encore valide à la date donnée."""
         # Pour l'instant, tous les codes sont valides
         return True
+
     def __post_init__(self):
         # Normaliser le code promo en majuscules et sans espaces
         object.__setattr__(self, "code", self.code.strip().upper())
-        
+        if not (2 <= len(self.code) <= 20) or not self.code.isalnum():
+            raise ValueError(f"Code promo invalide : {self.code}")
+         
