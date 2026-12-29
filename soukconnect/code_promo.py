@@ -2,6 +2,8 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
+from soukconnect.outils import arrondir
+
 
 @dataclass(frozen=True)
 class CodePromo:
@@ -13,7 +15,7 @@ class CodePromo:
     def remise(self, montant: Decimal, aujourd_hui: date) -> Decimal:
         """Calcule la remise en dirhams pour un montant donné."""
         if self.est_valide(aujourd_hui):
-            return (montant * Decimal(self.pourcentage) / Decimal(100)).quantize(Decimal("0.01"))
+            return arrondir(montant * Decimal(self.pourcentage) / Decimal(100))
         return Decimal("0.00")
 
     def est_valide(self, aujourd_hui: date) -> bool:
