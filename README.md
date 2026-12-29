@@ -56,3 +56,7 @@ Analyse SonarQube Cloud à chaque pull request (GitHub Actions) : Quality Gate �
 couverture des tests ≈ 93 %.
 
 ![Tableau de bord SonarQube](docs/images/sonarqube-tp6.png)
+
+## Fonctionnalités
+
+- US-32 · Alerte de stock bas (moins de 5 unités) pour la coopérative
