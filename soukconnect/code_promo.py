@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 import re
+from soukconnect.exceptions import CodePromoInvalide
 from soukconnect.outils import arrondir
 
 MOTIF_CODE_PROMO = re.compile(r"^[A-Z0-9]{4,20}$")  # ex. BIENVENUE, RAMADAN15
@@ -13,17 +14,14 @@ class CodePromo:
 
     code: str
     pourcentage: int
+    expire_le: date | None = None
 
     def remise(self, montant: Decimal, aujourd_hui: date) -> Decimal:
         """Calcule la remise en dirhams pour un montant donné."""
-        if self.est_valide(aujourd_hui):
-            return arrondir(montant * Decimal(self.pourcentage) / Decimal(100))
-        return Decimal("0.00")
 
-    def est_valide(self, aujourd_hui: date) -> bool:
-        """Vérifie si le code promo est encore valide à la date donnée."""
-        # Pour l'instant, tous les codes sont valides
-        return True
+        if self.expire_le is not None and aujourd_hui > self.expire_le:
+            raise CodePromoInvalide(f"Code promo {self.code} expiré le {self.expire_le}")
+        return arrondir(montant * Decimal(self.pourcentage) / Decimal(100))
 
     def __post_init__(self):
         # Normaliser le code promo en majuscules et sans espaces
