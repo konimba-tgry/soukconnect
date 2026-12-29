@@ -38,3 +38,11 @@ def test_plusieurs_abonnes_recoivent_le_meme_evenement():
     bus.publier("commande_payee", "SC-1001")
     bus.publier("evenement_sans_abonne", "rien")
     assert recus == [("stock", "SC-1001"), ("e-mail", "SC-1001")]
+
+
+def test_pas_d_alerte_pour_un_produit_sans_cooperative(youssef, tajine):
+    alerte = AlerteStock(seuil=5)
+    panier = Panier(youssef)
+    panier.ajouter(tajine, 1)  # 5 − 1 = 4 < 5, mais aucune coopérative à prévenir
+    alerte.sur_commande_payee(Commande.depuis_panier(panier))
+    assert alerte.alertes == []
