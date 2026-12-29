@@ -60,3 +60,4 @@ couverture des tests ≈ 93 %.
 ## Fonctionnalités
 
 - US-32 · Alerte de stock bas (moins de 5 unités) pour la coopérative
+- US-33 · Recherche par mots-clés, sans accents ni majuscules
