@@ -1,7 +1,8 @@
+import re
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
-import re
+
 from soukconnect.exceptions import CodePromoInvalide
 from soukconnect.outils import arrondir
 
