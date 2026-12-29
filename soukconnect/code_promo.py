@@ -1,8 +1,10 @@
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
-
+import re
 from soukconnect.outils import arrondir
+
+MOTIF_CODE_PROMO = re.compile(r"^[A-Z0-9]{4,20}$")  # ex. BIENVENUE, RAMADAN15
 
 
 @dataclass(frozen=True)
@@ -26,6 +28,7 @@ class CodePromo:
     def __post_init__(self):
         # Normaliser le code promo en majuscules et sans espaces
         object.__setattr__(self, "code", self.code.strip().upper())
-        if not (2 <= len(self.code) <= 20) or not self.code.isalnum():
+        if not MOTIF_CODE_PROMO.match(self.code):
             raise ValueError(f"Code promo invalide : {self.code}")
-         
+        if not (1 <= self.pourcentage <= 50):
+            raise ValueError(f"Pourcentage invalide : {self.pourcentage}")
