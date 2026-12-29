@@ -15,12 +15,18 @@ class CodePromo:
     code: str
     pourcentage: int
     expire_le: date | None = None
+    montant_minimum: Decimal | None = None
 
     def remise(self, montant: Decimal, aujourd_hui: date) -> Decimal:
         """Calcule la remise en dirhams pour un montant donné."""
 
         if self.expire_le is not None and aujourd_hui > self.expire_le:
             raise CodePromoInvalide(f"Code promo {self.code} expiré le {self.expire_le}")
+
+        if self.montant_minimum is not None and montant < self.montant_minimum:
+            raise CodePromoInvalide(
+                f"Code promo {self.code} réservé aux commandes de minimum {self.montant_minimum} DH"
+            )
         return arrondir(montant * Decimal(self.pourcentage) / Decimal(100))
 
     def __post_init__(self):
